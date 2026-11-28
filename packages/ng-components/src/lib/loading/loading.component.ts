@@ -36,7 +36,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 })
 export class LoadingComponent implements OnInit, OnDestroy {
   private readonly isBrowser = isPlatformBrowser(this.platformId);
-  private eventCb?: [string, (event: any) => boolean | void];
+  private eventCb?: [string[], (event: any) => boolean | void];
 
   @ViewChild('spinnerWrapper', { static: true })
   private spinnerWrapper?: ElementRef;
@@ -55,7 +55,7 @@ export class LoadingComponent implements OnInit, OnDestroy {
   public display = 'flex';
 
   private diameterMaxSize = 75;
-  private unlistenCb?: () => void;
+  private unlistenCbs: (() => void)[] = [];
 
   constructor(
     private ref: ElementRef,
@@ -89,19 +89,23 @@ export class LoadingComponent implements OnInit, OnDestroy {
   }
 
   public registerEventCallback(
-    event: string,
+    events: string | string[],
     cb: (event: any) => boolean | void,
   ) {
+    const eventList = Array.isArray(events) ? events : [events];
     if (isUndefined(this.containerElement)) {
-      this.eventCb = [event, cb];
+      this.eventCb = [eventList, cb];
     } else {
-      this.unlistenCb = this.renderer.listen(this.containerElement, event, cb);
+      this.unlistenCbs = eventList.map((event) =>
+        this.renderer.listen(this.containerElement!, event, cb),
+      );
       this.eventCb = undefined;
     }
   }
 
   unregisterEventCallback() {
-    this.unlistenCb?.();
+    this.unlistenCbs.forEach((unlisten) => unlisten());
+    this.unlistenCbs = [];
   }
 
   public set loading(value: boolean) {
