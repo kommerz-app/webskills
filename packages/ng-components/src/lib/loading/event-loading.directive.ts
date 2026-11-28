@@ -85,7 +85,6 @@ export class EventLoadingDirective implements OnChanges, OnDestroy {
     )
       .pipe(take(1))
       .subscribe({
-        next: () => this.completeLoadingState(event),
         error: () => this.completeLoadingState(event),
         complete: () => this.completeLoadingState(event),
       });
@@ -93,7 +92,17 @@ export class EventLoadingDirective implements OnChanges, OnDestroy {
 
   private completeLoadingState(event: any) {
     this.component.instance.loading = false;
-    this.component.instance.dispatchEvent(event);
+    this.passOnToAncestors(event);
+  }
+
+  private passOnToAncestors(event: any) {
+    // An event that is still being dispatched cannot be dispatched again, which happens when the handler finishes
+    // synchronously. A macrotask is needed, as microtasks may already run between the listeners of a user's click.
+    if (event.eventPhase === Event.NONE) {
+      this.component.instance.dispatchEvent(event);
+    } else {
+      setTimeout(() => this.component.instance.dispatchEvent(event));
+    }
   }
 
   ngOnDestroy(): void {
