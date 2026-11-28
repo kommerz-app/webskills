@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Observable, Subject } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
 import { EventLoadingDirective } from './event-loading.directive';
 
 @Component({
@@ -21,10 +21,11 @@ class HostComponent {
   formSubmitted = false;
   receivedArguments: unknown[][] = [];
   pendingRequest = new Subject<void>();
+  response: Observable<void> = this.pendingRequest;
 
   handler = (...args: unknown[]): Observable<void> => {
     this.receivedArguments.push(args);
-    return this.pendingRequest;
+    return this.response;
   };
 }
 
@@ -33,7 +34,17 @@ describe('EventLoadingDirective', () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const button = fixture.nativeElement.querySelector('button');
-    return { host: fixture.componentInstance, button };
+    return {
+      host: fixture.componentInstance,
+      button,
+      page: fixture.nativeElement,
+    };
+  }
+
+  function countClicksReaching(ancestor: HTMLElement) {
+    const clicks = { count: 0 };
+    ancestor.addEventListener('click', () => clicks.count++);
+    return clicks;
   }
 
   it('calls the handler only once while it is still loading', async () => {
@@ -92,6 +103,33 @@ describe('EventLoadingDirective', () => {
 
     // Then
     expect(host.formSubmitted).toBe(false);
+  });
+
+  it('lets the event reach the ancestors once loading has finished', async () => {
+    // Given
+    const { host, button, page } = await renderHost();
+    const clicksReachingPage = countClicksReaching(page);
+    button.click();
+
+    // When
+    host.pendingRequest.next();
+
+    // Then
+    expect(clicksReachingPage.count).toBe(1);
+  });
+
+  it('lets the event reach the ancestors when the handler finishes immediately', async () => {
+    // Given
+    const { host, button, page } = await renderHost();
+    const clicksReachingPage = countClicksReaching(page);
+    host.response = of(undefined);
+
+    // When
+    button.click();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    // Then
+    expect(clicksReachingPage.count).toBe(1);
   });
 
   it('disables the element while loading', async () => {
