@@ -1,3 +1,10 @@
+## [4.1.3](https://github.com/kommerz-app/webskills/compare/v4.1.2...v4.1.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* duplicated events in event loading component ([#12](https://github.com/kommerz-app/webskills/issues/12)) ([d03079d](https://github.com/kommerz-app/webskills/commit/d03079d6bc1d2804785dc40feea06d328c390532))
+
 ## [4.1.2](https://github.com/kommerz-app/webskills/compare/v4.1.1...v4.1.2) (2026-11-28)
 
 
