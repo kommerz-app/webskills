@@ -1,3 +1,10 @@
+## [4.1.2](https://github.com/kommerz-app/webskills/compare/v4.1.1...v4.1.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* update event loading ([#11](https://github.com/kommerz-app/webskills/issues/11)) ([a8bc9aa](https://github.com/kommerz-app/webskills/commit/a8bc9aac9a5ef123467686bbf2e9703cac768cb7))
+
 ## [4.1.1](https://github.com/kommerz-app/webskills/compare/v4.1.0...v4.1.1) (2026-11-15)
 
 
