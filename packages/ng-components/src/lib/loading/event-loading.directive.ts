@@ -17,11 +17,16 @@ import { Observable, take } from 'rxjs';
 })
 export class EventLoadingDirective implements OnChanges, OnDestroy {
   /**
-   * 1st param is the name of the event (e.g. "click")
-   * 2nd param is the function that shall be called (with optional argument)
-   * 3rd param is the optional argument that is passed to the function
+   * 1st param is the name of the event (e.g. "click") or a list of event names
+   * 2nd param is the function that shall be called (with optional arguments)
+   * 3rd and 4th param are the optional arguments that are passed to the function
    */
-  @Input() wskEventLoading?: [string, (arg?: any) => Observable<any>, any?];
+  @Input() wskEventLoading?: [
+    string | string[],
+    (arg?: any, arg2?: any) => Observable<any>,
+    any?,
+    any?,
+  ];
   @Input() wskEventLoadingDisplay = 'inline-block';
 
   private component: ComponentRef<LoadingComponent>;
@@ -62,9 +67,22 @@ export class EventLoadingDirective implements OnChanges, OnDestroy {
   private handleEvent(event: any): void {
     event.stopPropagation();
 
+    // Without it a submit button would also submit its form, running the action a second time.
+    if (event.preventDefault) {
+      event.preventDefault();
+    }
+
+    if (this.component.instance.loading) {
+      return;
+    }
+
     this.component.instance.loading = true;
 
-    this.wskEventLoading![1].call(this, this.wskEventLoading![2])
+    this.wskEventLoading![1].call(
+      this,
+      this.wskEventLoading![2],
+      this.wskEventLoading![3],
+    )
       .pipe(take(1))
       .subscribe({
         next: () => this.completeLoadingState(event),
