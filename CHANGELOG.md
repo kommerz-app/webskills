@@ -1,3 +1,10 @@
+## [4.1.4](https://github.com/kommerz-app/webskills/compare/v4.1.3...v4.1.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* html content ([#13](https://github.com/kommerz-app/webskills/issues/13)) ([718bd7a](https://github.com/kommerz-app/webskills/commit/718bd7ad8084da030b2a6d75ceb9a9060f9d17e7))
+
 ## [4.1.3](https://github.com/kommerz-app/webskills/compare/v4.1.2...v4.1.3) (2026-11-28)
 
 
