@@ -1,3 +1,10 @@
+## [4.1.5](https://github.com/kommerz-app/webskills/compare/v4.1.4...v4.1.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* allow to add data attributes to links ([#14](https://github.com/kommerz-app/webskills/issues/14)) ([08ad611](https://github.com/kommerz-app/webskills/commit/08ad61112d13cdfc9fb4ce2fef819bafc4660ec9))
+
 ## [4.1.4](https://github.com/kommerz-app/webskills/compare/v4.1.3...v4.1.4) (2026-12-15)
 
 
