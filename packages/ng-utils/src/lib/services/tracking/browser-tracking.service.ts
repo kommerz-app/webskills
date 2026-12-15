@@ -7,8 +7,9 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TrackingService } from './tracking.service';
+import { describeClick } from './click-description';
 import { Breakpoints } from '../../breakpoints/breakpoints';
-import { forEachProp, isNotBlank } from '@webskills/ts-utils';
+import { forEachProp } from '@webskills/ts-utils';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { isPlatformBrowser } from '@angular/common';
 import { Subject } from 'rxjs';
@@ -32,6 +33,10 @@ export class BrowserTrackingService implements OnDestroy {
   public init(
     options: {
       monitorNavigationEvents?: boolean;
+      /**
+       * Tracks clicks on links to other sites and on elements tagged with
+       * `data-count-event`, see `describeClick`.
+       */
       trackExternalLinks?: boolean;
       trackUa?: boolean;
       trackBreakpoints?: boolean;
@@ -81,21 +86,10 @@ export class BrowserTrackingService implements OnDestroy {
 
   private trackExternalLinks() {
     this.document.addEventListener('click', (event) => {
-      if ((<Element>event.target)?.tagName === 'A') {
-        const link = (<HTMLAnchorElement>event.target).getAttribute('href');
+      const interaction = describeClick(event.target);
 
-        if (
-          isNotBlank(link) &&
-          (link.startsWith('http://') || link.startsWith('https://'))
-        ) {
-          this.trackingService.trackInteraction({
-            event: 'externalLinkClicked',
-            component: 'browser-tracking',
-            data: {
-              url: link,
-            },
-          });
-        }
+      if (interaction) {
+        this.trackingService.trackInteraction(interaction);
       }
     });
   }
