@@ -1,10 +1,12 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
   Inject,
+  Injector,
   Input,
   makeStateKey,
   OnChanges,
@@ -46,6 +48,7 @@ export class HtmlContentComponent implements OnChanges {
     private readonly domSanitizer: DomSanitizer,
     @Inject(PLATFORM_ID) platformId: object,
     private readonly transferState: TransferState,
+    private readonly injector: Injector,
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
     this.prefix = this.isBrowser ? '' : '/';
@@ -77,16 +80,20 @@ export class HtmlContentComponent implements OnChanges {
         } else {
           this.content = html;
         }
+        this.cd.markForCheck();
         if (this.isBrowser) {
-          setTimeout(() =>
-            decorateLinks(
-              this.elementRef.nativeElement,
-              this.renderer,
-              this.router,
-            ),
+          // The links exist only once the content is rendered. A timer is not
+          // reliable for that: without zone.js it can fire before the render.
+          afterNextRender(
+            () =>
+              decorateLinks(
+                this.elementRef.nativeElement,
+                this.renderer,
+                this.router,
+              ),
+            { injector: this.injector },
           );
         }
-        this.cd.markForCheck();
       },
       error: (err) => this.loadingError.emit(err),
     });
