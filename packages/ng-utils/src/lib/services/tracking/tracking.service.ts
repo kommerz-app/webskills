@@ -30,15 +30,9 @@ export class TrackingService {
       return;
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-
     const d: Session = {
       referrer: document.referrer,
-      utmCampaign: urlParams.get('utm_campaign') ?? undefined,
-      utmContent: urlParams.get('utm_content') ?? undefined,
-      utmMedium: urlParams.get('utm_medium') ?? undefined,
-      utmSource: urlParams.get('utm_source') ?? undefined,
-      utmTerm: urlParams.get('utm_term') ?? undefined,
+      landingQuery: window.location.search || undefined,
       uId: options?.uId,
     };
 
