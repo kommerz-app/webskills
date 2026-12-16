@@ -115,11 +115,10 @@ export interface LogMessage {
 export interface Session {
   browserId?: string;
   referrer?: string;
-  utmSource?: string;
-  utmMedium?: string;
-  utmCampaign?: string;
-  utmTerm?: string;
-  utmContent?: string;
+  /**
+   * Campaign tags and click ids in it are read by the backend.
+   */
+  landingQuery?: string;
   sId?: string;
   uId?: string;
 }
