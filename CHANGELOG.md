@@ -1,3 +1,10 @@
+## [4.1.6](https://github.com/kommerz-app/webskills/compare/v4.1.5...v4.1.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* tracking of query params ([#15](https://github.com/kommerz-app/webskills/issues/15)) ([5f0efb3](https://github.com/kommerz-app/webskills/commit/5f0efb304c6c81bece3900cba6f0f5eec0180c66))
+
 ## [4.1.5](https://github.com/kommerz-app/webskills/compare/v4.1.4...v4.1.5) (2026-12-15)
 
 
